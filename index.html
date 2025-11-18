@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    nav {
+      background: #eee;
+      padding: 10px;
+      display: flex;
+      gap: 20px;
+      font-size: 20px;
+    }
+    nav a {
+      cursor: pointer;
+      text-decoration: none;
+      color: black;
+    }
+    .page {
+      display: none;
+      padding: 20px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a id="homeTab">Home</a>
+    <a id="desertTab">Desert</a>
+  </nav>
+
+  <div id="homePage" class="page active">
+    <button id="incrementBtn">Click Me</button>
+  </div>
+
+  <div id="desertPage" class="page">
+    <h2>Counter Value:</h2>
+    <p id="counterDisplay">0</p>
+  </div>
+
+  <script>
+    let counter = 0;
+
+    const homePage = document.getElementById('homePage');
+    const desertPage = document.getElementById('desertPage');
+    const homeTab = document.getElementById('homeTab');
+    const desertTab = document.getElementById('desertTab');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const counterDisplay = document.getElementById('counterDisplay');
+
+    homeTab.addEventListener('click', () => {
+      homePage.classList.add('active');
+      desertPage.classList.remove('active');
+    });
+
+    desertTab.addEventListener('click', () => {
+      desertPage.classList.add('active');
+      homePage.classList.remove('active');
+      counterDisplay.textContent = counter;
+    });
+
+    incrementBtn.addEventListener('click', () => {
+      counter++;
+    });
+  </script>
+</body>
+</html>
